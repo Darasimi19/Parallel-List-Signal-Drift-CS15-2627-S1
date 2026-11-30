@@ -7,18 +7,25 @@ received = [
 ]
 
 drift = []
-total_drift = 0
 
-for index in range(len(expected)):
-    calculated_drift = abs(expected[index] - received[index])
-    drift.append(calculated_drift)
-    total_drift += calculated_drift
-    print(f"Expected: {expected[index]}\nReceived: {received[index]}\nDrift: {calculated_drift}\n")
+for i in range(len(expected)):
+    diff = abs(expected[i] - received[i])
+    drift.append(diff)
 
-average_drift = total_drift / len(expected)
+for i in range(len(expected)):
+    print("Expected:", expected[i])
+    print("Received:", received[i])
+    print("Drift:", drift[i])
+    print()
 
-print("Total Drift:", total_drift)
-print("Average Drift:", average_drift)
+total = 0
+for value in drift:
+    total += value
+
+average = total / len(expected)
+
+print("Total Drift:", total)
+print("Average Drift:", average)
 
 
 
